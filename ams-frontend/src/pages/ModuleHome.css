@@ -1,0 +1,139 @@
+/* ModuleHome — shared by all 16 modules. */
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+.crumbs a:hover {
+  color: var(--primary);
+}
+
+.crumbs b {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.mod-head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.mod-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius);
+  color: var(--on-brand-strong);
+  background: linear-gradient(
+    150deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 62%, var(--brand-strong))
+  );
+  box-shadow: var(--shadow-md);
+}
+
+.mod-head-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.mod-tagline {
+  margin-top: 3px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.mod-section {
+  display: block;
+  margin: 26px 0 12px;
+}
+
+.mod-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+/* ---------- Suggested next steps ---------- */
+.hints {
+  padding: 6px 0;
+}
+
+.hint-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  transition: background var(--transition);
+}
+
+.hint-row:hover {
+  background: var(--surface-hover);
+}
+
+.hint-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hint-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.hint-text b {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.hint-text small {
+  font-size: 12px;
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hint-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .mod-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .mod-head {
+    flex-wrap: wrap;
+  }
+
+  .mod-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .mod-head .btn {
+    width: 100%;
+  }
+}

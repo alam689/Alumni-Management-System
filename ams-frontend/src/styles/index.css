@@ -1,0 +1,1187 @@
+/* ============================================================
+   Alumni Management System — global tokens, base, utilities
+
+   Two independent dimensions on <html>:
+     data-theme   = light | dark
+     data-palette = navy | burgundy | ivy | teal
+                  | aubergine | indigo | graphite | sandstone
+
+   Palette blocks are [data-palette][data-theme] (specificity 0,2,0) so they
+   always win over the bare [data-theme] blocks (0,1,0) regardless of order.
+
+   RULE: components never hardcode a hex. Add a token here instead.
+   Every value below is verified AA — run `npm run contrast` after any change.
+   ============================================================ */
+
+/* ---------- Shape, motion, type (theme- and palette-independent) ---------- */
+:root {
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial,
+    sans-serif;
+  /* Headings and big numerals. Defaults to the UI face; serif themes override. */
+  --font-display: var(--font-sans);
+  --display-tracking: -0.4px;
+  --display-weight: 700;
+
+  --sidebar-w: 264px;
+  --sidebar-w-collapsed: 78px;
+  --content-max: 1440px;
+
+  /* Text on the brand gradient (sidebar, login panel). Every palette's brand is
+     dark in both themes, so these hold across all of them — the contrast audit
+     checks --on-brand against each brand and will fail if that stops being true. */
+  --on-brand: #e8f2f0;
+  --on-brand-strong: #ffffff;
+
+  /* The page wash behind the content column. A whole gradient stack lives in
+     this token so a theme can swap a subtle sweep for a full bokeh. */
+  --bg-wash: radial-gradient(90% 55% at 100% 0%, var(--bg-grad-1), transparent 60%),
+    linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+
+  /* Frosted surfaces. Off by default: only themes with a vivid wash want cards
+     to be translucent, and translucency is what costs you contrast. */
+  --surface-blur: none;
+  /* Worst-case (darkest) point of --bg-wash. Only used by the contrast audit,
+     to composite translucent surfaces before measuring them. */
+  --audit-backdrop: var(--bg);
+}
+
+/* ============================================================
+   CHARACTER LAYER — type, shape and elevation per palette.
+
+   Colour alone does not make a theme feel different; this is what does.
+   Light and dark share a character, so these sit on [data-palette] alone.
+   `:root[...]` = specificity 0,2,0, which beats the :root defaults above.
+   ============================================================ */
+
+/* Oxford Navy — printed prospectus: scholarly serif, sharp corners. */
+:root[data-palette="navy"] {
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --display-tracking: -0.1px;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-lg: 10px;
+}
+
+/* Heritage Burgundy — ceremonial: warm serif, softened corners. */
+:root[data-palette="burgundy"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --display-tracking: -0.2px;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --radius-lg: 16px;
+}
+
+/* Ivy Green — modern collegiate: keeps the DMES sans/shape register. */
+:root[data-palette="ivy"] {
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+}
+
+/* Doctoral Aubergine — the luxurious one: warm serif, generous radii. */
+:root[data-palette="aubergine"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --display-tracking: -0.2px;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-lg: 28px;
+}
+
+/* Ink Indigo — technical and exact: sans, near-square corners. */
+:root[data-palette="indigo"] {
+  --radius: 3px;
+  --radius-sm: 2px;
+  --radius-lg: 6px;
+}
+
+/* Graphite & Vellum — fine-press editorial: serif, square, no elevation. */
+:root[data-palette="graphite"] {
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --display-tracking: 0;
+  --radius: 2px;
+  --radius-sm: 1px;
+  --radius-lg: 4px;
+}
+
+/* Sandstone & Verdigris — architectural: warm serif, hand-cut corners. */
+:root[data-palette="sandstone"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --display-tracking: -0.2px;
+  --radius: 12px;
+  --radius-sm: 9px;
+  --radius-lg: 18px;
+}
+
+/* DataMart Teal — untouched: exactly the DESIGN_CONTEXT register. */
+:root[data-palette="teal"] {
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+}
+
+/* Studio Frost — the reference-image theme: geometric rounded sans, generous
+   radii, frosted cards floating on a bokeh wash. */
+:root[data-palette="studio"] {
+  --font-display: "Poppins", "Inter", system-ui, sans-serif;
+  --display-tracking: -0.5px;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --surface-blur: blur(14px);
+}
+
+/* ============================================================
+   THEME LAYER — shadows, module accents, status tones.
+   Palette-independent: every palette's surfaces sit at a similar
+   luminance, so one accent set reads correctly across all four.
+   ============================================================ */
+
+[data-theme="light"] {
+  --shadow-sm: 0 1px 2px rgba(30, 40, 50, 0.06);
+  --shadow-md: 0 4px 14px rgba(30, 40, 50, 0.08);
+  --shadow-lg: 0 14px 40px rgba(30, 40, 50, 0.12);
+
+  /* Status tones — semantic, module-independent. Used as BOTH text and fill
+     on pills: the pill backdrop is a 14% tint of the tone itself, which
+     lightens it, so each value is solved to clear AA against that tint on the
+     lightest surface of any palette. */
+  --tone-teal: #1d6f6a;
+  --tone-green: #1d7152;
+  --tone-blue: #22679f;
+  --tone-violet: #6d51b8;
+  --tone-amber: #835d15;
+  --tone-rose: #aa4141;
+  --tone-gold: #7d6017;
+
+  /* Module accents — 12 inherited from DMES + 4 new for AMS.
+     Each clears AA as tile-count text on the lightest palette surface. */
+  --acc-profiles: #4f5fb0;
+  --acc-database: #2d7c79;
+  --acc-directory: #2570ad;
+  --acc-events: #94509f;
+  --acc-membership: #1c7f63;
+  --acc-communication: #377896;
+  --acc-jobs: #9e641b;
+  --acc-mentorship: #5c69b3;
+  --acc-donations: #467e3e;
+  --acc-news: #a5551f;
+  --acc-stories: #8a6216;
+  --acc-forum: #b04f6c;
+  --acc-gallery: #7c4f92; /* new — plum */
+  --acc-surveys: #217c85; /* new — cyan */
+  --acc-finance: #435f90; /* new — slate blue */
+  --acc-analytics: #587b39; /* new — moss */
+}
+
+[data-theme="dark"] {
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5);
+
+  --tone-teal: #5cb3aa;
+  --tone-green: #57c294;
+  --tone-blue: #67b0e6;
+  --tone-violet: #a692e0;
+  --tone-amber: #dbab62;
+  --tone-rose: #e08a8a;
+  --tone-gold: #dcb85f;
+
+  --acc-profiles: #8a99e6;
+  --acc-database: #6fc3bf;
+  --acc-directory: #67b0e6;
+  --acc-events: #cd93d9;
+  --acc-membership: #62cba9;
+  --acc-communication: #7fc1dc;
+  --acc-jobs: #e6ab5f;
+  --acc-mentorship: #9aa6e6;
+  --acc-donations: #8cc28c;
+  --acc-news: #e0945f;
+  --acc-stories: #dbab62;
+  --acc-forum: #e693ac;
+  --acc-gallery: #b992c9;
+  --acc-surveys: #63c0c9;
+  --acc-finance: #85a3cf;
+  --acc-analytics: #a0c47f;
+}
+
+/* ============================================================
+   PALETTE LAYER — brand, primary family, neutrals, gold.
+   ============================================================ */
+
+/* ---------- Oxford Navy + Antique Gold ---------- */
+[data-palette="navy"][data-theme="light"] {
+  --brand: #1e3a5f;
+  --brand-strong: #142a47;
+  --brand-soft: #e0e8f3;
+  --gold: #b8912e;
+
+  --bg: #eef0f3;
+  --bg-grad-1: #f0f2f5;
+  --bg-grad-2: #e6eaef;
+
+  --surface: #f9fafc;
+  --surface-2: #f0f3f7;
+  --surface-hover: #e9eef5;
+
+  --border: #dce2ea;
+  --border-strong: #c7cfdc;
+
+  --text: #212832;
+  --text-muted: #55606f;
+  --text-faint: #68748b;
+
+  --primary: #1e3a5f;
+  --primary-hover: #16293f;
+  --primary-contrast: #f7fafd;
+  --primary-soft: #dbe6f4;
+
+  --glass: rgba(249, 250, 252, 0.72);
+}
+
+[data-palette="navy"][data-theme="dark"] {
+  --brand: #2c4f7c;
+  --brand-strong: #16293f;
+  --brand-soft: #1a2536;
+  --gold: #dcb85f;
+
+  --bg: #0e131a;
+  --bg-grad-1: #111823;
+  --bg-grad-2: #0b1016;
+
+  --surface: #161d27;
+  --surface-2: #1c2431;
+  --surface-hover: #212b3a;
+
+  --border: #2a3444;
+  --border-strong: #374357;
+
+  --text: #dee4ec;
+  --text-muted: #98a3b4;
+  --text-faint: #798596;
+
+  --primary: #7aa7dc;
+  --primary-hover: #8fb8e8;
+  --primary-contrast: #0a0f16;
+  --primary-soft: #1a2536;
+
+  --glass: rgba(22, 29, 39, 0.72);
+}
+
+/* ---------- Heritage Burgundy + Gold ---------- */
+[data-palette="burgundy"][data-theme="light"] {
+  --brand: #6b2737;
+  --brand-strong: #4f1c28;
+  --brand-soft: #f2e4e7;
+  --gold: #a8801f;
+
+  --bg: #f2efec;
+  --bg-grad-1: #f3f0ed;
+  --bg-grad-2: #ebe6e3;
+
+  --surface: #fbf9f7;
+  --surface-2: #f4f0ee;
+  --surface-hover: #eee8e6;
+
+  --border: #e5dcd9;
+  --border-strong: #d4c7c3;
+
+  --text: #2b2427;
+  --text-muted: #665055;
+  --text-faint: #826e73;
+
+  --primary: #6b2737;
+  --primary-hover: #551e2b;
+  --primary-contrast: #fdf8f9;
+  --primary-soft: #f0dee2;
+
+  --glass: rgba(251, 249, 247, 0.72);
+}
+
+[data-palette="burgundy"][data-theme="dark"] {
+  --brand: #7c3040;
+  --brand-strong: #4f1c28;
+  --brand-soft: #33191f;
+  --gold: #e0bd6a;
+
+  --bg: #171012;
+  --bg-grad-1: #1c1416;
+  --bg-grad-2: #130d0f;
+
+  --surface: #211619;
+  --surface-2: #291d20;
+  --surface-hover: #322428;
+
+  --border: #3a2b2f;
+  --border-strong: #4a373c;
+
+  --text: #e9e0e2;
+  --text-muted: #ab999d;
+  --text-faint: #907e82;
+
+  --primary: #d4919f;
+  --primary-hover: #e0a5b1;
+  --primary-contrast: #14090c;
+  --primary-soft: #33191f;
+
+  --glass: rgba(33, 22, 25, 0.72);
+}
+
+/* ---------- Ivy Green + Brass ---------- */
+[data-palette="ivy"][data-theme="light"] {
+  --brand: #2d5540;
+  --brand-strong: #1f3c2d;
+  --brand-soft: #e2eee7;
+  --gold: #a8801f;
+
+  --bg: #eff1ed;
+  --bg-grad-1: #f0f2ee;
+  --bg-grad-2: #e8ebe6;
+
+  --surface: #f9faf7;
+  --surface-2: #f1f4ef;
+  --surface-hover: #eaefe8;
+
+  --border: #dde3da;
+  --border-strong: #cbd4c7;
+
+  --text: #262c27;
+  --text-muted: #566158;
+  --text-faint: #6a766d;
+
+  --primary: #2d5540;
+  --primary-hover: #22412f;
+  --primary-contrast: #f7fbf8;
+  --primary-soft: #dcebe1;
+
+  --glass: rgba(249, 250, 247, 0.72);
+}
+
+[data-palette="ivy"][data-theme="dark"] {
+  --brand: #35624a;
+  --brand-strong: #1f3c2d;
+  --brand-soft: #1c2c22;
+  --gold: #dcb85f;
+
+  --bg: #0f1613;
+  --bg-grad-1: #121b16;
+  --bg-grad-2: #0c120f;
+
+  --surface: #171f1a;
+  --surface-2: #1e2721;
+  --surface-hover: #24302a;
+
+  --border: #2c3830;
+  --border-strong: #3a473f;
+
+  --text: #dfe6e0;
+  --text-muted: #9aa89e;
+  --text-faint: #79887f;
+
+  --primary: #6fae86;
+  --primary-hover: #83c09a;
+  --primary-contrast: #08110b;
+  --primary-soft: #1c2c22;
+
+  --glass: rgba(23, 31, 26, 0.72);
+}
+
+/* ---------- DataMart Teal (suite default) ---------- */
+[data-palette="teal"][data-theme="light"] {
+  --brand: #2f6f6a;
+  --brand-strong: #245955;
+  --brand-soft: #e3efed;
+  --gold: #a8801f;
+
+  --bg: #eef1ee;
+  --bg-grad-1: #eef2f0;
+  --bg-grad-2: #e7eceb;
+
+  --surface: #f8faf9;
+  --surface-2: #f0f4f3;
+  --surface-hover: #eaf0ef;
+
+  --border: #dde4e2;
+  --border-strong: #cbd5d2;
+
+  --text: #27322f;
+  --text-muted: #55625e;
+  --text-faint: #6b7571;
+
+  --primary: #2f6f6a;
+  --primary-hover: #265c58;
+  --primary-contrast: #f6fbfa;
+  --primary-soft: #dcebe9;
+
+  --glass: rgba(248, 250, 249, 0.72);
+}
+
+[data-palette="teal"][data-theme="dark"] {
+  --brand: #2f6f6a;
+  --brand-strong: #1d4744;
+  --brand-soft: #1c302d;
+  --gold: #dcb85f;
+
+  --bg: #0f1715;
+  --bg-grad-1: #121d1b;
+  --bg-grad-2: #0d1413;
+
+  --surface: #17221f;
+  --surface-2: #1d2a27;
+  --surface-hover: #213230;
+
+  --border: #2a3a36;
+  --border-strong: #364a45;
+
+  --text: #dce5e2;
+  --text-muted: #9aa9a4;
+  --text-faint: #798b85;
+
+  --primary: #5cb3aa;
+  --primary-hover: #6ec3ba;
+  --primary-contrast: #08110f;
+  --primary-soft: #1c302d;
+
+  --glass: rgba(23, 34, 31, 0.72);
+}
+
+/* ---------- Doctoral Aubergine + Champagne ---------- */
+/* Academic regalia purple — the faculty colour for law, and the velvet on
+   doctoral hoods. Champagne rather than gold keeps it from turning circus. */
+[data-palette="aubergine"][data-theme="light"] {
+  --brand: #4a2d5e;
+  --brand-strong: #382247;
+  --brand-soft: #ece4f2;
+  --gold: #a3853f;
+
+  --bg: #f1eff3;
+  --bg-grad-1: #f2f0f5;
+  --bg-grad-2: #eae7ee;
+
+  --surface: #fbf9fc;
+  --surface-2: #f4f1f7;
+  --surface-hover: #ede8f1;
+
+  --border: #e4dde9;
+  --border-strong: #d2c8da;
+
+  --text: #2a2430;
+  --text-muted: #5d5268;
+  --text-faint: #7b6e8c;
+
+  --primary: #4a2d5e;
+  --primary-hover: #382247;
+  --primary-contrast: #fbf8fd;
+  --primary-soft: #e9e0f0;
+
+  --glass: rgba(251, 249, 252, 0.72);
+
+  /* Deeper, softer elevation to match the generous radii. */
+  --shadow-sm: 0 2px 4px rgba(45, 25, 60, 0.07);
+  --shadow-md: 0 8px 22px rgba(45, 25, 60, 0.1);
+  --shadow-lg: 0 22px 56px rgba(45, 25, 60, 0.16);
+}
+
+[data-palette="aubergine"][data-theme="dark"] {
+  --brand: #5c3a75;
+  --brand-strong: #382247;
+  --brand-soft: #2a1e36;
+  --gold: #d4b978;
+
+  --bg: #14101a;
+  --bg-grad-1: #191322;
+  --bg-grad-2: #100c15;
+
+  --surface: #1d1726;
+  --surface-2: #251d30;
+  --surface-hover: #2d2439;
+
+  --border: #362c44;
+  --border-strong: #463a56;
+
+  --text: #e4dfea;
+  --text-muted: #a598b3;
+  --text-faint: #897e95;
+
+  --primary: #b394d4;
+  --primary-hover: #c4a8e0;
+  --primary-contrast: #120c18;
+  --primary-soft: #2a1e36;
+
+  --glass: rgba(29, 23, 38, 0.72);
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Ink Indigo + Antique Brass ---------- */
+/* Manuscript ink. Deeper and more violet than Oxford Navy, so the two read as
+   different products rather than two blues. */
+[data-palette="indigo"][data-theme="light"] {
+  --brand: #363c7d;
+  --brand-strong: #272c5e;
+  --brand-soft: #e5e6f4;
+  --gold: #a8801f;
+
+  --bg: #eeeff5;
+  --bg-grad-1: #f0f1f6;
+  --bg-grad-2: #e6e7ef;
+
+  --surface: #f9f9fd;
+  --surface-2: #f0f1f8;
+  --surface-hover: #e9eaf5;
+
+  --border: #dcdeeb;
+  --border-strong: #c7cadd;
+
+  --text: #232538;
+  --text-muted: #545674;
+  --text-faint: #6f718c;
+
+  --primary: #363c7d;
+  --primary-hover: #272c5e;
+  --primary-contrast: #f8f8fd;
+  --primary-soft: #dfe1f4;
+
+  --glass: rgba(249, 249, 253, 0.72);
+}
+
+[data-palette="indigo"][data-theme="dark"] {
+  --brand: #454c96;
+  --brand-strong: #272c5e;
+  --brand-soft: #1e2140;
+  --gold: #dcb85f;
+
+  --bg: #0f1019;
+  --bg-grad-1: #131422;
+  --bg-grad-2: #0c0d14;
+
+  --surface: #171927;
+  --surface-2: #1e2132;
+  --surface-hover: #262940;
+
+  --border: #2e3150;
+  --border-strong: #3d4166;
+
+  --text: #dfe0ee;
+  --text-muted: #9a9cb8;
+  --text-faint: #7e809d;
+
+  --primary: #8f95e0;
+  --primary-hover: #a3a8e8;
+  --primary-contrast: #0b0c14;
+  --primary-soft: #1e2140;
+
+  --glass: rgba(23, 25, 39, 0.72);
+}
+
+/* ---------- Graphite & Vellum + Bronze ---------- */
+/* Near-monochrome: warm vellum paper, graphite brand, one restrained bronze.
+   The most understated of the set — a university-press book jacket. */
+[data-palette="graphite"][data-theme="light"] {
+  --brand: #3d4248;
+  --brand-strong: #2b2f34;
+  --brand-soft: #e8eaec;
+  --gold: #9c6b3f;
+
+  --bg: #f1efea;
+  --bg-grad-1: #f2f0eb;
+  --bg-grad-2: #eae7e2;
+
+  --surface: #fbf9f6;
+  --surface-2: #f4f2ee;
+  --surface-hover: #edeae5;
+
+  --border: #e3e0da;
+  --border-strong: #d0ccc4;
+
+  --text: #26282b;
+  --text-muted: #565a5f;
+  --text-faint: #6f7377;
+
+  --primary: #3d4248;
+  --primary-hover: #2b2f34;
+  --primary-contrast: #fbfaf8;
+  --primary-soft: #e4e6e8;
+
+  --glass: rgba(251, 249, 246, 0.72);
+
+  /* Flat by design — separation comes from hairline rules, not shadow.
+     Only lg survives, because popovers genuinely need to lift off the page. */
+  --shadow-sm: none;
+  --shadow-md: 0 1px 0 rgba(38, 40, 43, 0.06);
+  --shadow-lg: 0 10px 28px rgba(38, 40, 43, 0.1);
+}
+
+[data-palette="graphite"][data-theme="dark"] {
+  --brand: #4a5058;
+  --brand-strong: #2b2f34;
+  --brand-soft: #262a2f;
+  --gold: #c99a63;
+
+  --bg: #121316;
+  --bg-grad-1: #16181b;
+  --bg-grad-2: #0e0f11;
+
+  --surface: #1a1c1f;
+  --surface-2: #222528;
+  --surface-hover: #2a2d31;
+
+  --border: #32363a;
+  --border-strong: #43474c;
+
+  --text: #e2e3e5;
+  --text-muted: #a0a4a9;
+  --text-faint: #808489;
+
+  --primary: #a8aeb6;
+  --primary-hover: #bcc2c9;
+  --primary-contrast: #101114;
+  --primary-soft: #262a2f;
+
+  --glass: rgba(26, 28, 31, 0.72);
+
+  --shadow-sm: none;
+  --shadow-md: 0 1px 0 rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Sandstone & Verdigris ---------- */
+/* Campus stone with aged-copper green. The accent is deliberately not gold:
+   sandstone + verdigris is what an old quad actually looks like. */
+[data-palette="sandstone"][data-theme="light"] {
+  --brand: #7a4e30;
+  --brand-strong: #5c3a23;
+  --brand-soft: #f2e7dd;
+  --gold: #2f7a68;
+
+  --bg: #f2eeea;
+  --bg-grad-1: #f3efeb;
+  --bg-grad-2: #ebe6e1;
+
+  --surface: #fbf9f6;
+  --surface-2: #f4f0ec;
+  --surface-hover: #eee9e3;
+
+  --border: #e6ddd4;
+  --border-strong: #d5c9bd;
+
+  --text: #2c2520;
+  --text-muted: #64564b;
+  --text-faint: #7e7063;
+
+  --primary: #7a4e30;
+  --primary-hover: #5f3c25;
+  --primary-contrast: #fdf9f6;
+  --primary-soft: #f0e2d6;
+
+  --glass: rgba(251, 249, 246, 0.72);
+}
+
+[data-palette="sandstone"][data-theme="dark"] {
+  --brand: #8d5c3a;
+  --brand-strong: #5c3a23;
+  --brand-soft: #33221a;
+  --gold: #7fc0ae;
+
+  --bg: #17110d;
+  --bg-grad-1: #1c1511;
+  --bg-grad-2: #130e0b;
+
+  --surface: #211811;
+  --surface-2: #291f17;
+  --surface-hover: #32261d;
+
+  --border: #3a2d22;
+  --border-strong: #4a3a2c;
+
+  --text: #e9e1d9;
+  --text-muted: #ac9b8c;
+  --text-faint: #907f6f;
+
+  --primary: #d19f78;
+  --primary-hover: #e0b28d;
+  --primary-contrast: #140d08;
+  --primary-soft: #33221a;
+
+  --glass: rgba(33, 24, 17, 0.72);
+}
+
+/* ---------- Studio Frost ---------- */
+/* Taken from the reference render: periwinkle letterforms, mint/coral/amber
+   traffic lights, a frosted panel floating on a blurred bokeh.
+
+   ONE DELIBERATE DEVIATION: the reference's panel is ~55% white over the
+   bokeh, which puts its own text at 2.39:1 — unreadable at UI sizes. It gets
+   away with it because the type is 100px and extruded in 3D. Here the frost is
+   lifted to ~80% so the same look survives at 13px. The bokeh still reads
+   through the cards; it just no longer eats the text. */
+[data-palette="studio"][data-theme="light"] {
+  --brand: #4d4a8f;
+  --brand-strong: #383573;
+  --brand-soft: #e8e7f8;
+  --gold: #16897e; /* mint — the accent slot; AA-safe as text */
+
+  --bg: #eceef5;
+  --bg-grad-1: #eef0f7;
+  --bg-grad-2: #e3e6f0;
+
+  /* Frosted: translucent so the bokeh shows through, paired with --surface-blur. */
+  --surface: rgba(252, 252, 255, 0.8);
+  --surface-2: rgba(240, 241, 250, 0.82);
+  --surface-hover: rgba(232, 234, 247, 0.88);
+  --audit-backdrop: #d8dce6;
+
+  --border: #e0e2f0;
+  --border-strong: #c6cade;
+
+  --text: #22242f;
+  --text-muted: #53566b;
+  --text-faint: #6d7085;
+
+  --primary: #4d4a8f;
+  --primary-hover: #3a3773;
+  --primary-contrast: #fbfbff;
+  --primary-soft: #e2e1f7;
+
+  --glass: rgba(252, 252, 255, 0.62);
+
+  --shadow-sm: 0 2px 6px rgba(60, 58, 120, 0.07);
+  --shadow-md: 0 8px 24px rgba(60, 58, 120, 0.1);
+  --shadow-lg: 0 20px 52px rgba(60, 58, 120, 0.16);
+
+  /* The bokeh — the reference's four hues, blurred into the page. */
+  --bg-wash: radial-gradient(38% 46% at 12% 16%, rgba(63, 213, 199, 0.34), transparent 62%),
+    radial-gradient(34% 42% at 86% 10%, rgba(122, 116, 232, 0.32), transparent 60%),
+    radial-gradient(42% 48% at 74% 84%, rgba(245, 208, 111, 0.28), transparent 62%),
+    radial-gradient(36% 44% at 20% 90%, rgba(239, 111, 108, 0.24), transparent 60%),
+    linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+}
+
+[data-palette="studio"][data-theme="dark"] {
+  --brand: #5f5ca8;
+  --brand-strong: #383573;
+  --brand-soft: #262445;
+  --gold: #4fd6c4;
+
+  --bg: #12131c;
+  --bg-grad-1: #171827;
+  --bg-grad-2: #0e0f16;
+
+  --surface: rgba(26, 27, 40, 0.8);
+  --surface-2: rgba(34, 35, 53, 0.84);
+  --surface-hover: rgba(42, 43, 64, 0.88);
+  --audit-backdrop: #0b0c12;
+
+  --border: #313349;
+  --border-strong: #43455f;
+
+  --text: #e3e4f0;
+  --text-muted: #9a9cb6;
+  --text-faint: #7e819c;
+
+  --primary: #a9a5e8;
+  --primary-hover: #bbb8ee;
+  --primary-contrast: #101018;
+  --primary-soft: #262445;
+
+  --glass: rgba(26, 27, 40, 0.62);
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.6);
+
+  --bg-wash: radial-gradient(38% 46% at 12% 16%, rgba(63, 213, 199, 0.16), transparent 62%),
+    radial-gradient(34% 42% at 86% 10%, rgba(122, 116, 232, 0.2), transparent 60%),
+    radial-gradient(42% 48% at 74% 84%, rgba(245, 208, 111, 0.12), transparent 62%),
+    radial-gradient(36% 44% at 20% 90%, rgba(239, 111, 108, 0.12), transparent 60%),
+    linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+}
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background var(--transition), color var(--transition);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Scrollbars ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bg);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+}
+
+/* ---------- Typography utilities ---------- */
+.page-title {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: var(--display-weight);
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-faint {
+  color: var(--text-faint);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition),
+    transform var(--transition), box-shadow var(--transition);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: background var(--transition), color var(--transition),
+    border-color var(--transition);
+}
+
+.icon-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+/* ---------- Card / panel ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: var(--display-weight);
+}
+
+.panel-head h3 svg {
+  color: var(--primary);
+}
+
+.panel-body {
+  padding: 6px 0;
+}
+
+/* ---------- Status pills / tones ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tc);
+  background: color-mix(in srgb, var(--tc) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc) 28%, transparent);
+  white-space: nowrap;
+}
+
+.tone-teal {
+  --tc: var(--tone-teal);
+}
+.tone-green {
+  --tc: var(--tone-green);
+}
+.tone-blue {
+  --tc: var(--tone-blue);
+}
+.tone-violet {
+  --tc: var(--tone-violet);
+}
+.tone-amber {
+  --tc: var(--tone-amber);
+}
+.tone-rose {
+  --tc: var(--tone-rose);
+}
+.tone-gold {
+  --tc: var(--tone-gold);
+}
+
+/* ---------- Form field ---------- */
+.field {
+  display: block;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.field-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), background var(--transition),
+    box-shadow var(--transition);
+}
+
+.field-wrap:focus-within {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.field-wrap > svg {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.field-wrap input,
+.field-wrap select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.field-wrap input::placeholder {
+  color: var(--text-faint);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* ---------- Progress ---------- */
+.progress {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 65%, transparent),
+    var(--accent)
+  );
+  transition: width 420ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Entrance ---------- */
+.fade-in {
+  animation: fade-in 420ms ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

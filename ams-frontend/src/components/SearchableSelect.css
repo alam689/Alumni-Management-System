@@ -1,0 +1,130 @@
+/* Searchable combobox */
+
+.ssel {
+  position: relative;
+}
+
+.ssel-control {
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ssel-control.is-open {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.ssel.is-disabled .ssel-control {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ssel-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.ssel-value.is-placeholder {
+  color: var(--text-faint);
+}
+
+.ssel-caret {
+  flex: none;
+  color: var(--text-faint);
+  transition: transform var(--transition);
+}
+
+.ssel-control.is-open .ssel-caret {
+  transform: rotate(180deg);
+}
+
+/* ---------- Popover ---------- */
+.ssel-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: fade-in 140ms ease both;
+}
+
+.ssel-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-faint);
+}
+
+.ssel-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.ssel-search input::placeholder {
+  color: var(--text-faint);
+}
+
+.ssel-list {
+  max-height: 232px;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.ssel-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--text);
+  transition: background var(--transition);
+}
+
+.ssel-opt.is-active {
+  background: var(--surface-hover);
+}
+
+.ssel-opt[aria-selected="true"] {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.ssel-opt svg {
+  flex: none;
+  color: var(--primary);
+}
+
+.ssel-add {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.ssel-empty {
+  padding: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-faint);
+}

@@ -1,0 +1,99 @@
+/* Palette picker */
+
+.pal {
+  position: relative;
+}
+
+.pal-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  width: 268px;
+  max-height: min(70vh, 460px);
+  overflow-y: auto;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  animation: fade-in 160ms ease both;
+}
+
+.pal-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 5px 8px 8px;
+  background: var(--surface);
+}
+
+.pal-opt {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 9px 9px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  transition: background var(--transition);
+}
+
+.pal-opt:hover {
+  background: var(--surface-hover);
+}
+
+.pal-opt.is-active {
+  background: var(--primary-soft);
+}
+
+/* Two-tone chip: brand + its metallic accent. */
+.pal-swatch {
+  display: flex;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+}
+
+.pal-swatch i {
+  display: block;
+  height: 100%;
+}
+
+.pal-swatch i:first-child {
+  width: 70%;
+}
+
+.pal-swatch i:last-child {
+  width: 30%;
+}
+
+.pal-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.pal-text b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pal-text small {
+  font-size: 11.5px;
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pal-check {
+  flex: none;
+  color: var(--primary);
+}

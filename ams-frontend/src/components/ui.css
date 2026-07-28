@@ -1,0 +1,358 @@
+/* Shared component patterns — consume tokens only. */
+
+/* ---------- Delta badge ---------- */
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 8px 3px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tc);
+  background: color-mix(in srgb, var(--tc) 14%, transparent);
+  white-space: nowrap;
+}
+
+/* ---------- KPI: dashboard variant ---------- */
+.dash-kpi {
+  padding: 16px 18px;
+}
+
+.dash-kpi-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.dash-kpi-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.dash-kpi-value {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* ---------- KPI: ModuleHome variant ---------- */
+.mod-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 15px;
+  border-left: 3px solid var(--tc);
+}
+
+.mod-kpi-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.mod-kpi-value {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--tc);
+  line-height: 1.2;
+}
+
+.mod-kpi-sub {
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 1200px) {
+  .kpi-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Function tile ---------- */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+  gap: 14px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.tile-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.tile-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tile-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.tile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.tile-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.tile-arrow {
+  color: var(--text-faint);
+  transition: transform var(--transition), color var(--transition);
+}
+
+.tile:hover .tile-arrow {
+  transform: translateX(3px);
+  color: var(--accent);
+}
+
+/* ---------- Bar list ---------- */
+.barlist {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px 18px;
+}
+
+.barlist li {
+  display: grid;
+  grid-template-columns: 150px 1fr 62px;
+  align-items: center;
+  gap: 12px;
+}
+
+.barlist-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barlist-track {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.barlist-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--tc) 55%, transparent),
+    var(--tc)
+  );
+  transition: width 420ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.barlist-value {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 620px) {
+  .barlist li {
+    grid-template-columns: 110px 1fr 54px;
+  }
+}
+
+/* ---------- Area chart ---------- */
+.areachart {
+  padding: 16px 18px 12px;
+}
+
+.areachart svg {
+  width: 100%;
+  height: 170px;
+  display: block;
+}
+
+.areachart-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 720px) {
+  .areachart-axis span:nth-child(even) {
+    display: none;
+  }
+}
+
+/* ---------- Avatar ---------- */
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--tc);
+  background: color-mix(in srgb, var(--tc) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc) 26%, transparent);
+}
+
+/* ---------- Data table (shared by deep module pages) ---------- */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.table th {
+  padding: 10px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  padding: 11px 18px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background var(--transition);
+}
+
+.table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.col-right {
+  text-align: right;
+}
+
+.col-fill {
+  width: 210px;
+  white-space: normal;
+}
+
+.cell-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.cell-stack b {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.cell-stack small {
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.cell-num {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.cell-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- Empty state ---------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 46px 20px;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.empty-hint {
+  font-size: 12.5px;
+}

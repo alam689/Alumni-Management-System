@@ -1,0 +1,267 @@
+/* Dashboard (Home) */
+
+.greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.greeting-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.greeting-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.dash-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.dash-block {
+  margin-top: 18px;
+}
+
+.dash-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.dash-two-wide {
+  grid-template-columns: 1.25fr 1fr;
+}
+
+.panel-note {
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+/* ---------- Worklist ---------- */
+.worklist {
+  padding: 6px 0;
+}
+
+.worklist-row {
+  display: grid;
+  grid-template-columns: 86px 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  transition: background var(--transition);
+}
+
+.worklist-row:hover {
+  background: var(--surface-hover);
+}
+
+.ref-chip {
+  display: inline-grid;
+  place-items: center;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tc);
+  background: color-mix(in srgb, var(--tc) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc) 24%, transparent);
+}
+
+.worklist-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.worklist-text b {
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.worklist-text small {
+  font-size: 12px;
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.worklist-value {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Activity feed ---------- */
+.feed {
+  padding: 6px 0;
+}
+
+.feed-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  transition: background var(--transition);
+}
+
+.feed-row:hover {
+  background: var(--surface-hover);
+}
+
+.feed-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.feed-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.feed-text b {
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feed-text small {
+  font-size: 12px;
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feed-time {
+  font-size: 11.5px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+/* ---------- Upcoming events ---------- */
+.evt-list {
+  padding: 6px 0;
+}
+
+.evt-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 11px 18px;
+  transition: background var(--transition);
+}
+
+.evt-row:hover {
+  background: var(--surface-hover);
+}
+
+.evt-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.evt-text b {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.evt-text small {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.evt-seats {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .dash-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dash-two,
+  .dash-two-wide {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .greeting {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .greeting-title {
+    font-size: 24px;
+  }
+
+  .worklist-row {
+    grid-template-columns: 80px 1fr;
+    row-gap: 6px;
+  }
+
+  .worklist-value {
+    display: none;
+  }
+
+  .evt-row {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .evt-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .dash-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .worklist-row .pill {
+    display: none;
+  }
+}
